@@ -1,7 +1,7 @@
-﻿{
+{
   "expo": {
     "name": "Sanchalana Survey",
-    "slug": "panchayat-survey",
+    "slug": "sanchalana-survey",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "in.panchayatsurvey.app",
+      "package": "news.sanchana.survey",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -21,11 +21,6 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "e1afa84e-f8ce-45d4-a332-46b90d2e6169"
-      }
     },
     "plugins": [
       "expo-secure-store",

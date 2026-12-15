@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from '../lib/supabase';
 import { PendingSurvey, savePendingSurvey } from '../lib/offline';
+import { BrandBar, BrandFooter, BrandLogo, BRAND } from '../components/brand';
 
 type Question = {
   id: string;
@@ -71,7 +72,7 @@ async function loadActiveQuestions(): Promise<Question[]> {
   }
 }
 
-export default function SurveyScreen() {
+function SurveyScreenInner() {
   const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, directory: 'document' });
   const [stage, setStage] = useState<'consent' | 'questions' | 'review' | 'complete'>('consent');
   const [consented, setConsented] = useState(false);
@@ -334,22 +335,22 @@ export default function SurveyScreen() {
 
   if (stage === 'consent') {
     return (
-      <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: 48, backgroundColor: '#f4f7f5' }}>
-        <Text style={{ fontSize: 24, fontWeight: '800', color: '#17251d' }}>Citizen consent</Text>
-        <Text style={{ marginTop: 18, lineHeight: 23, color: '#405047' }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: 48, backgroundColor: '#f3f5fc' }}>
+        <Text style={{ fontSize: 24, fontWeight: '800', color: '#161a3a' }}>Citizen consent</Text>
+        <Text style={{ marginTop: 18, lineHeight: 23, color: '#3a4263' }}>
           This survey collects your answers for Panchayat planning and service improvement. With your permission,
           the app will collect the survey GPS location and record your spoken survey audio. The data will be stored
           securely and used only for this survey program.
         </Text>
         <Pressable onPress={() => setConsented((value) => !value)} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 24 }}>
-          <View style={{ width: 24, height: 24, borderRadius: 4, borderWidth: 2, borderColor: '#23704a', backgroundColor: consented ? '#23704a' : 'white', marginRight: 12 }} />
-          <Text style={{ flex: 1, color: '#17251d', fontWeight: '700' }}>I consent to GPS collection and voice recording.</Text>
+          <View style={{ width: 24, height: 24, borderRadius: 4, borderWidth: 2, borderColor: '#1f4c97', backgroundColor: consented ? '#1f4c97' : 'white', marginRight: 12 }} />
+          <Text style={{ flex: 1, color: '#161a3a', fontWeight: '700' }}>I consent to GPS collection and voice recording.</Text>
         </Pressable>
-        <Pressable disabled={starting} onPress={beginSurvey} style={{ backgroundColor: '#23704a', padding: 16, borderRadius: 10, alignItems: 'center', marginTop: 28, opacity: starting ? 0.6 : 1 }}>
+        <Pressable disabled={starting} onPress={beginSurvey} style={{ backgroundColor: '#1f4c97', padding: 16, borderRadius: 10, alignItems: 'center', marginTop: 28, opacity: starting ? 0.6 : 1 }}>
           <Text style={{ color: 'white', fontWeight: '800' }}>{starting ? 'Preparing survey...' : 'Give Consent and Continue'}</Text>
         </Pressable>
         <Pressable onPress={() => router.back()} style={{ padding: 16, alignItems: 'center' }}>
-          <Text style={{ color: '#405047', fontWeight: '700' }}>Cancel</Text>
+          <Text style={{ color: '#3a4263', fontWeight: '700' }}>Cancel</Text>
         </Pressable>
       </ScrollView>
     );
@@ -357,14 +358,14 @@ export default function SurveyScreen() {
 
   if (stage === 'complete') {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#f4f7f5' }}>
-        <Text style={{ fontSize: 28, fontWeight: '900', color: '#23704a' }}>{pendingOnly ? 'Survey saved offline' : 'Survey submitted'}</Text>
-        <Text style={{ marginTop: 12, textAlign: 'center', color: '#405047', lineHeight: 22 }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#f3f5fc' }}>
+        <Text style={{ fontSize: 28, fontWeight: '900', color: '#1f4c97' }}>{pendingOnly ? 'Survey saved offline' : 'Survey submitted'}</Text>
+        <Text style={{ marginTop: 12, textAlign: 'center', color: '#3a4263', lineHeight: 22 }}>
           {pendingOnly
             ? 'The survey and audio are preserved on this device and will sync automatically when connected.'
             : 'The survey, answers, GPS location, and audio were saved successfully.'}
         </Text>
-        <Pressable onPress={() => router.replace('/dashboard')} style={{ backgroundColor: '#23704a', borderRadius: 10, padding: 16, marginTop: 24 }}>
+        <Pressable onPress={() => router.replace('/dashboard')} style={{ backgroundColor: '#1f4c97', borderRadius: 10, padding: 16, marginTop: 24 }}>
           <Text style={{ color: 'white', fontWeight: '800' }}>Return to Dashboard</Text>
         </Pressable>
       </View>
@@ -373,24 +374,24 @@ export default function SurveyScreen() {
 
   if (stage === 'review') {
     return (
-      <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 48, backgroundColor: '#f4f7f5' }}>
-        <Text style={{ fontSize: 24, fontWeight: '900', color: '#17251d' }}>Review survey</Text>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 48, backgroundColor: '#f3f5fc' }}>
+        <Text style={{ fontSize: 24, fontWeight: '900', color: '#161a3a' }}>Review survey</Text>
         {questions.map((question, questionIndex) => {
           const answer = answers[question.id];
           const choice = answer?.selectedOption ? question[`option_${answer.selectedOption}` as 'option_1' | 'option_2' | 'option_3' | 'option_4'] : null;
           return (
-            <View key={question.id} style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, marginTop: 14, borderWidth: 1, borderColor: '#dde6df' }}>
-              <Text style={{ color: '#66756b', marginBottom: 5 }}>Question {questionIndex + 1}</Text>
-              <Text style={{ fontWeight: '800', color: '#17251d' }}>{question.text}</Text>
-              <Text style={{ marginTop: 8, color: '#23704a' }}>{choice || answer?.textValue}</Text>
+            <View key={question.id} style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, marginTop: 14, borderWidth: 1, borderColor: '#dfe4f4' }}>
+              <Text style={{ color: '#6a7391', marginBottom: 5 }}>Question {questionIndex + 1}</Text>
+              <Text style={{ fontWeight: '800', color: '#161a3a' }}>{question.text}</Text>
+              <Text style={{ marginTop: 8, color: '#1f4c97' }}>{choice || answer?.textValue}</Text>
             </View>
           );
         })}
-        <Pressable disabled={submitting} onPress={submitSurvey} style={{ backgroundColor: '#23704a', borderRadius: 10, padding: 16, alignItems: 'center', marginTop: 20, opacity: submitting ? 0.6 : 1 }}>
+        <Pressable disabled={submitting} onPress={submitSurvey} style={{ backgroundColor: '#1f4c97', borderRadius: 10, padding: 16, alignItems: 'center', marginTop: 20, opacity: submitting ? 0.6 : 1 }}>
           <Text style={{ color: 'white', fontWeight: '800' }}>{submitting ? 'Submitting...' : 'Confirm and Submit'}</Text>
         </Pressable>
         <Pressable onPress={() => { setIndex(questions.length - 1); setStage('questions'); }} style={{ padding: 16, alignItems: 'center' }}>
-          <Text style={{ color: '#405047', fontWeight: '700' }}>Edit answers</Text>
+          <Text style={{ color: '#3a4263', fontWeight: '700' }}>Edit answers</Text>
         </Pressable>
       </ScrollView>
     );
@@ -400,19 +401,19 @@ export default function SurveyScreen() {
   if (!question) return null;
   const answer = answers[question.id];
   return (
-    <View style={{ flex: 1, backgroundColor: '#f4f7f5', padding: 20, paddingTop: 48 }}>
-      <Text style={{ color: '#23704a', fontWeight: '800' }}>Question {index + 1} of {questions.length}</Text>
-      <View style={{ height: 6, backgroundColor: '#dfe7e1', borderRadius: 4, marginTop: 10, overflow: 'hidden' }}>
-        <View style={{ height: 6, width: `${((index + 1) / questions.length) * 100}%`, backgroundColor: '#23704a' }} />
+    <View style={{ flex: 1, backgroundColor: '#f3f5fc', padding: 20, paddingTop: 48 }}>
+      <Text style={{ color: '#1f4c97', fontWeight: '800' }}>Question {index + 1} of {questions.length}</Text>
+      <View style={{ height: 6, backgroundColor: '#dfe4f4', borderRadius: 4, marginTop: 10, overflow: 'hidden' }}>
+        <View style={{ height: 6, width: `${((index + 1) / questions.length) * 100}%`, backgroundColor: '#1f4c97' }} />
       </View>
-      <Text style={{ fontSize: 22, fontWeight: '900', color: '#17251d', marginTop: 28, lineHeight: 30 }}>{question.text}</Text>
+      <Text style={{ fontSize: 22, fontWeight: '900', color: '#161a3a', marginTop: 28, lineHeight: 30 }}>{question.text}</Text>
       {question.type === 'text' ? (
         <TextInput
           value={answer?.textValue || ''}
           onChangeText={setTextAnswer}
           multiline
           placeholder="Type the answer"
-          style={{ minHeight: 130, borderWidth: 1, borderColor: '#bcc9c0', borderRadius: 12, backgroundColor: 'white', padding: 14, marginTop: 20, textAlignVertical: 'top' }}
+          style={{ minHeight: 130, borderWidth: 1, borderColor: '#c5cce3', borderRadius: 12, backgroundColor: 'white', padding: 14, marginTop: 20, textAlignVertical: 'top' }}
         />
       ) : (
         <View style={{ marginTop: 18 }}>
@@ -422,22 +423,34 @@ export default function SurveyScreen() {
               <Pressable
                 key={option}
                 onPress={() => setChoiceAnswer(option)}
-                style={{ borderWidth: 2, borderColor: answer?.selectedOption === option ? '#23704a' : '#d0dad3', backgroundColor: answer?.selectedOption === option ? '#edf6f0' : 'white', borderRadius: 10, padding: 16, marginBottom: 10 }}
+                style={{ borderWidth: 2, borderColor: answer?.selectedOption === option ? '#1f4c97' : '#c5cce3', backgroundColor: answer?.selectedOption === option ? '#eaf0fb' : 'white', borderRadius: 10, padding: 16, marginBottom: 10 }}
               >
-                <Text style={{ color: '#17251d', fontWeight: '700' }}>{text}</Text>
+                <Text style={{ color: '#161a3a', fontWeight: '700' }}>{text}</Text>
               </Pressable>
             );
           })}
         </View>
       )}
       <View style={{ marginTop: 'auto', flexDirection: 'row', gap: 12 }}>
-        <Pressable disabled={index === 0} onPress={() => setIndex((value) => value - 1)} style={{ flex: 1, borderWidth: 1, borderColor: '#aebbb2', borderRadius: 10, padding: 16, alignItems: 'center', opacity: index === 0 ? 0.4 : 1 }}>
-          <Text style={{ fontWeight: '800', color: '#405047' }}>Previous</Text>
+        <Pressable disabled={index === 0} onPress={() => setIndex((value) => value - 1)} style={{ flex: 1, borderWidth: 1, borderColor: '#c5cce3', borderRadius: 10, padding: 16, alignItems: 'center', opacity: index === 0 ? 0.4 : 1 }}>
+          <Text style={{ fontWeight: '800', color: '#3a4263' }}>Previous</Text>
         </Pressable>
-        <Pressable onPress={validateAndNext} style={{ flex: 1, backgroundColor: '#23704a', borderRadius: 10, padding: 16, alignItems: 'center' }}>
+        <Pressable onPress={validateAndNext} style={{ flex: 1, backgroundColor: '#1f4c97', borderRadius: 10, padding: 16, alignItems: 'center' }}>
           <Text style={{ fontWeight: '800', color: 'white' }}>{index === questions.length - 1 ? 'Review' : 'Next'}</Text>
         </Pressable>
       </View>
+    </View>
+  );
+}
+
+export default function SurveyScreen() {
+  return (
+    <View style={{ flex: 1, backgroundColor: BRAND.bg }}>
+      <BrandBar />
+      <View style={{ flex: 1 }}>
+        <SurveyScreenInner />
+      </View>
+      <BrandFooter />
     </View>
   );
 }

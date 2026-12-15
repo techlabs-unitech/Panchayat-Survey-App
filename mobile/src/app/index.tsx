@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
+import { BrandBar, BrandFooter, BrandLogo, BRAND } from '../components/brand';
 
-export default function LoginScreen() {
+function LoginScreenInner() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -57,20 +58,23 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#f4f7f5' }}>
-      <Text style={{ fontSize: 16, color: '#23704a', fontWeight: '700', marginBottom: 8 }}>PANCHAYAT SURVEY</Text>
-      <Text style={{ fontSize: 28, fontWeight: '800', color: '#17251d', marginBottom: 28 }}>Worker login</Text>
-      <Text style={{ marginBottom: 8, color: '#405047', fontWeight: '700' }}>Username</Text>
+    <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#f3f5fc' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+        <BrandLogo size={56} />
+        <Text style={{ marginLeft: 12, fontSize: 16, color: BRAND.navy, fontWeight: '800', letterSpacing: 1 }}>SANCHALANA SURVEY</Text>
+      </View>
+      <Text style={{ fontSize: 28, fontWeight: '800', color: '#161a3a', marginBottom: 28 }}>Worker login</Text>
+      <Text style={{ marginBottom: 8, color: '#3a4263', fontWeight: '700' }}>Username</Text>
       <TextInput
         value={username}
         onChangeText={setUsername}
         autoCapitalize="none"
         autoCorrect={false}
         placeholder="Enter your username"
-        style={{ borderWidth: 1, borderColor: '#bcc9c0', borderRadius: 10, backgroundColor: 'white', padding: 14, marginBottom: 18 }}
+        style={{ borderWidth: 1, borderColor: '#c5cce3', borderRadius: 10, backgroundColor: 'white', padding: 14, marginBottom: 18 }}
       />
-      <Text style={{ marginBottom: 8, color: '#405047', fontWeight: '700' }}>Password</Text>
-      <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: '#bcc9c0', borderRadius: 10, backgroundColor: 'white', marginBottom: 24 }}>
+      <Text style={{ marginBottom: 8, color: '#3a4263', fontWeight: '700' }}>Password</Text>
+      <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: '#c5cce3', borderRadius: 10, backgroundColor: 'white', marginBottom: 24 }}>
         <TextInput
           value={password}
           onChangeText={setPassword}
@@ -79,16 +83,28 @@ export default function LoginScreen() {
           style={{ flex: 1, padding: 14 }}
         />
         <Pressable onPress={() => setShowPassword((value) => !value)} style={{ justifyContent: 'center', paddingHorizontal: 14 }}>
-          <Text style={{ color: '#23704a', fontWeight: '700' }}>{showPassword ? 'Hide' : 'Show'}</Text>
+          <Text style={{ color: '#1f4c97', fontWeight: '700' }}>{showPassword ? 'Hide' : 'Show'}</Text>
         </Pressable>
       </View>
       <Pressable
         disabled={loading}
         onPress={login}
-        style={{ backgroundColor: '#23704a', borderRadius: 10, padding: 16, alignItems: 'center', opacity: loading ? 0.6 : 1 }}
+        style={{ backgroundColor: BRAND.navy, borderBottomWidth: 4, borderBottomColor: BRAND.red, borderRadius: 10, padding: 16, alignItems: 'center', opacity: loading ? 0.6 : 1 }}
       >
         <Text style={{ color: 'white', fontWeight: '800', fontSize: 16 }}>{loading ? 'Signing in...' : 'Login'}</Text>
       </Pressable>
+    </View>
+  );
+}
+
+export default function LoginScreen() {
+  return (
+    <View style={{ flex: 1, backgroundColor: BRAND.bg }}>
+      <BrandBar />
+      <View style={{ flex: 1 }}>
+        <LoginScreenInner />
+      </View>
+      <BrandFooter />
     </View>
   );
 }
