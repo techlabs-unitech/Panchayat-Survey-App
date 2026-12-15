@@ -13,7 +13,7 @@ export const BRAND = {
   muted: '#6a7391',
 };
 
-const FOOTER_URL = 'https://sanchana.news';
+const FOOTER_URL = 'https://sanchalana.news';
 
 export function BrandBar() {
   return (
